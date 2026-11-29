@@ -193,6 +193,8 @@ void EXTI0_IRQHandler(void)
 
   /* USER CODE END EXTI0_IRQn 0 */
   /* USER CODE BEGIN EXTI0_IRQn 1 */
+  HAL_GPIO_EXTI_IRQHandler(KEY1_Pin); /* clears PR0, routes to
+     HAL_GPIO_EXTI_Callback -- generated body is empty (knowledge #17) */
 
   /* USER CODE END EXTI0_IRQn 1 */
 }

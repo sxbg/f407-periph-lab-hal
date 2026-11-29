@@ -1,0 +1,121 @@
+{
+  "comment": "Post-regen surgery patch manifest (task 0014 P0). Every patch carries its source; presence of marker/guard makes it a no-op (idempotent). Content lines are inserted verbatim (CRLF joined) after the anchor line.",
+  "patches": [
+    {
+      "id": "it-hardfault-remove",
+      "type": "remove_function",
+      "file": "firmware/Core/Src/stm32f4xx_it.c",
+      "anchor": "This function handles Hard fault",
+      "guard_absent": "HardFault_Handler",
+      "source": "knowledge #17: generated handler collides with App/platform/fault_trampoline.s at link (L6200E); regen re-adds it outside USER CODE every time"
+    },
+    {
+      "id": "rtt-middleware-recopy",
+      "type": "copy_files",
+      "entries": [
+        {"from": "D:/ClaudeCodeWorkSpace/USB/F407/MDK_F407/F407/Middlewares/SEGGER/RTT/SEGGER_RTT.c", "to": "firmware/Middlewares/SEGGER/RTT/SEGGER_RTT.c"},
+        {"from": "D:/ClaudeCodeWorkSpace/USB/F407/MDK_F407/F407/Middlewares/SEGGER/RTT/SEGGER_RTT.h", "to": "firmware/Middlewares/SEGGER/RTT/SEGGER_RTT.h"},
+        {"from": "D:/ClaudeCodeWorkSpace/USB/F407/MDK_F407/F407/Middlewares/SEGGER/RTT/SEGGER_RTT_printf.c", "to": "firmware/Middlewares/SEGGER/RTT/SEGGER_RTT_printf.c"},
+        {"from": "D:/ClaudeCodeWorkSpace/USB/F407/MDK_F407/F407/Middlewares/SEGGER/Config/SEGGER_RTT_Conf.h", "to": "firmware/Middlewares/SEGGER/RTT/SEGGER_RTT_Conf.h"}
+      ],
+      "source": "ProjectManager.DeletePrevious=true wipes Middlewares on every regen (0008 W3 lesson); upstream path mirrors tools.yaml jlink.rtt_sources"
+    },
+    {
+      "id": "sdio-lazy-init",
+      "type": "insert_after",
+      "file": "firmware/Core/Src/sdio.c",
+      "anchor": "/* USER CODE BEGIN SDIO_Init 0 */",
+      "marker": "Teaching-lab lazy init",
+      "lines": [
+        "  /* Teaching-lab lazy init (knowledge #17): the TF socket is usually",
+        "   * EMPTY, and this generated wrapper treats a failed HAL_SD_Init as",
+        "   * fatal (Error_Handler) -- bricking the boot with no card inserted.",
+        "   * Card identification lives in bsp_sdio_tf_init() (App layer), which",
+        "   * configures pins + handle and runs HAL_SD_Init on demand. */",
+        "  return;",
+        "#pragma diag_suppress 111"
+      ],
+      "source": "knowledge #18 case 1: empty-socket Error_Handler brick (pyocd PC evidence)"
+    },
+    {
+      "id": "iwdg-skip-init",
+      "type": "insert_after",
+      "file": "firmware/Core/Src/iwdg.c",
+      "anchor": "/* USER CODE BEGIN IWDG_Init 0 */",
+      "marker": "Watchdogs fully disabled",
+      "lines": [
+        "  /* Watchdogs fully disabled for the debugging phase (user decision,",
+        "   * 2026-11-22): IWDG armed at boot cannot be un-armed, so the whole",
+        "   * init is skipped. bsp_wdg still owns the teaching demo (runtime arm",
+        "   * via HAL_IWDG_Init). */",
+        "  return;",
+        "#pragma diag_suppress 111"
+      ],
+      "source": "user ruling 2026-11-22 (debugging phase); revert = delete this block + wire bsp_wdg runtime init"
+    },
+    {
+      "id": "wwdg-skip-init",
+      "type": "insert_after",
+      "file": "firmware/Core/Src/wwdg.c",
+      "anchor": "/* USER CODE BEGIN WWDG_Init 0 */",
+      "marker": "Teaching-lab lazy arm",
+      "lines": [
+        "  /* Teaching-lab lazy arm (knowledge #17): the .ioc text loader pins the",
+        "   * window at 64 -- a refresh zone of ONE 0.78 ms tick, which no boot",
+        "   * sequence can ever hit, so the board reset-loops ~49 ms after boot.",
+        "   * Re-arm (when watchdogs come back) at Window=127 via bsp_wdg. */",
+        "  return;",
+        "#pragma diag_suppress 111"
+      ],
+      "source": "knowledge #18 case 2: generator window=64 razor (ioc value 127 is overridden)"
+    },
+    {
+      "id": "it-dma-s7-extern",
+      "type": "insert_after",
+      "file": "firmware/Core/Src/stm32f4xx_it.c",
+      "anchor": "/* USER CODE BEGIN DMA2_Stream7_IRQn 0 */",
+      "marker": "hdma_usart1_tx; /* defined in usart.c",
+      "lines": [
+        "  extern DMA_HandleTypeDef hdma_usart1_tx; /* defined in usart.c, not",
+        "     extern-declared by usart.h (knowledge #17) */"
+      ],
+      "source": "knowledge #17: usart.h does not export the DMA handle"
+    },
+    {
+      "id": "it-dma-s7-body",
+      "type": "insert_after",
+      "file": "firmware/Core/Src/stm32f4xx_it.c",
+      "anchor": "/* USER CODE BEGIN DMA2_Stream7_IRQn 1 */",
+      "marker": "HAL_DMA_IRQHandler(&hdma_usart1_tx)",
+      "lines": [
+        "  HAL_DMA_IRQHandler(&hdma_usart1_tx); /* clears TC/TE -- the generated",
+        "     body is empty: the .ioc loader's Request mapping is not honored by",
+        "     the code generator (knowledge #17); an empty handler = IRQ storm */"
+      ],
+      "source": "knowledge #18 case 3: empty DMA handler starved the menu (TCIF never cleared)"
+    },
+    {
+      "id": "it-exti0-body",
+      "type": "insert_after",
+      "file": "firmware/Core/Src/stm32f4xx_it.c",
+      "anchor": "/* USER CODE BEGIN EXTI0_IRQn 1 */",
+      "marker": "HAL_GPIO_EXTI_IRQHandler(KEY1_Pin)",
+      "lines": [
+        "  HAL_GPIO_EXTI_IRQHandler(KEY1_Pin); /* clears PR0, routes to",
+        "     HAL_GPIO_EXTI_Callback -- generated body is empty (knowledge #17) */"
+      ],
+      "source": "knowledge #18 case 4: KEY press = IRQ storm via never-cleared PR"
+    },
+    {
+      "id": "it-exti1-body",
+      "type": "insert_after",
+      "file": "firmware/Core/Src/stm32f4xx_it.c",
+      "anchor": "/* USER CODE BEGIN EXTI1_IRQn 1 */",
+      "marker": "HAL_GPIO_EXTI_IRQHandler(KEY2_Pin)",
+      "lines": [
+        "  HAL_GPIO_EXTI_IRQHandler(KEY2_Pin); /* clears PR1 (knowledge #17: generated body is empty) */"
+      ],
+      "source": "knowledge #18 case 4 (same family as DMA handler)"
+    }
+  ]
+}

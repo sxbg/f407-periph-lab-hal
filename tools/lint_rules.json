@@ -1,0 +1,29 @@
+{
+  "comment": "Post-generation blind-spot lint rules (task 0014 P1). Static patterns in generated Core/Src output that CubeMX 6.11 emits WRONG regardless of .ioc values (knowledge #17/#18). WARN = known generator blind spot with an in-repo countermeasure (message names it); the generic empty-IRQHandler scan is built into the tool itself.",
+  "rules": [
+    {
+      "id": "wwdg-window-64",
+      "file": "firmware/Core/Src/wwdg.c",
+      "pattern": "hwwdg.Init.Window = 64;",
+      "level": "WARN",
+      "message": "generator blind spot: WWDG window pinned to 64 (single-tick refresh zone, board reset-loops ~49 ms; .ioc value 127 is overridden)",
+      "countermeasure": "wwdg-skip-init surgery patch (debug phase) / bsp_wdg runtime re-arm at 127"
+    },
+    {
+      "id": "rtc-clock-lsi",
+      "file": "firmware/Core/Src/rtc.c",
+      "pattern": "RCC_RTCCLKSOURCE_LSI",
+      "level": "WARN",
+      "message": "generator emits LSI regardless of .ioc RTCClockSelection=LSE (LSI calendar second = 0.70..1.93 s vs LSE 1.000 s)",
+      "countermeasure": "app_main bounded LSE settle + re-init section (non-fatal)"
+    },
+    {
+      "id": "adc-smp17-480-impossible",
+      "file": "firmware/Core/Src/adc.c",
+      "pattern": "ADC_SAMPLETIME_480CYCLES",
+      "level": "WARN",
+      "message": "SMP17-class 2-bit sample fields clamp 480 cycles to 56 on F4 (harmless: only Vrefint rank uses it; bsp_adc does not probe SMP bits)",
+      "countermeasure": "none needed (documented, knowledge #18)"
+    }
+  ]
+}
