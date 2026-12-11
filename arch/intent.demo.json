@@ -1,0 +1,69 @@
+{
+ "comment": "arch-plan demo intent (task 0034 A4): a 5-module teaching lab slice",
+ "modules": [
+  {
+   "id": "bsp_uart",
+   "kind": "bsp_module",
+   "layer": "bsp",
+   "header": "firmware/App/bsp/bsp_uart.h",
+   "responsibility": "USART1 console BSP: init verify, polled TX/RX, selftest",
+   "includes": ["stm32f4xx_hal.h", "usart.h", "main.h"],
+   "allowed_deps": [],
+   "functions": [
+    {"name": "bsp_uart_init", "signature": "int bsp_uart_init(void);",
+     "semantics": "idempotent config verify, 0=PASS"},
+    {"name": "bsp_uart_puts", "signature": "void bsp_uart_puts(const char *s);",
+     "semantics": "bounded blocking string write"},
+    {"name": "bsp_uart_getc_nonblock",
+     "signature": "int bsp_uart_getc_nonblock(void);",
+     "semantics": "-1 when RXNE clear; ORE purged (knowledge #18)"}
+   ]
+  },
+  {
+   "id": "bsp_gpio",
+   "kind": "bsp_module",
+   "layer": "bsp",
+   "header": "firmware/App/bsp/bsp_gpio.h",
+   "responsibility": "LEDs/keys/backlight BSP: HAL GPIO ops + selftest",
+   "includes": ["stm32f4xx_hal.h", "main.h"],
+   "allowed_deps": []
+  },
+  {
+   "id": "domain_blink",
+   "kind": "domain_service",
+   "layer": "domain",
+   "header": "firmware/App/domain/blink_state.h",
+   "responsibility": "pure blink-state decision (no I/O)",
+   "includes": ["ports.h"],
+   "allowed_deps": [],
+   "functions": [
+    {"name": "blink_init", "signature": "void blink_init(blink_state_t *s, uint32_t period_ms);",
+     "semantics": "set period, reset phase"},
+    {"name": "blink_tick", "signature": "bool blink_tick(blink_state_t *s, uint32_t dt_ms);",
+     "semantics": "true when the LED should toggle this tick"}
+   ]
+  },
+  {
+   "id": "shell",
+   "kind": "shell",
+   "layer": "shell",
+   "header": "firmware/App/shell/test_menu.h",
+   "responsibility": "registry-driven selftest menu, the ONLY multi-module compositor",
+   "includes": ["hal_port.h", "bsp_uart.h", "bsp_gpio.h", "app_config.h"],
+   "allowed_deps": ["bsp_uart", "bsp_gpio"]
+  },
+  {
+   "id": "app_root",
+   "kind": "shell",
+   "layer": "app",
+   "header": "firmware/App/app/app_main.h",
+   "responsibility": "composition root: boot triage, wiring, menu handoff",
+   "includes": ["rtt_log.h", "boot_diag.h", "test_menu.h"],
+   "allowed_deps": ["shell"],
+   "functions": [
+    {"name": "app_main", "signature": "void app_main(void);",
+     "semantics": "never returns"}
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1259 @@
+{
+ "modules": [
+  {
+   "id": "uart",
+   "kind": "bsp_module",
+   "layer": "bsp",
+   "header": "firmware/App/bsp/bsp_uart.h",
+   "responsibility": "USART1 console BSP: init verify, polled TX/RX, quiet-window selftest",
+   "includes": [
+    "stm32f4xx_hal.h",
+    "main.h"
+   ],
+   "allowed_deps": []
+  },
+  {
+   "id": "gpio",
+   "kind": "bsp_module",
+   "layer": "bsp",
+   "header": "firmware/App/bsp/bsp_gpio.h",
+   "responsibility": "LEDs/keys/backlight BSP: HAL GPIO ops + boot-state/selftest",
+   "includes": [
+    "stm32f4xx_hal.h",
+    "main.h"
+   ],
+   "allowed_deps": []
+  },
+  {
+   "id": "tim_pwm",
+   "kind": "bsp_module",
+   "layer": "bsp",
+   "header": "firmware/App/bsp/bsp_tim_pwm.h",
+   "responsibility": "TIM1/TIM4 1 kHz PWM: duty set + MOE/CEN selftest",
+   "includes": [
+    "stm32f4xx_hal.h",
+    "main.h"
+   ],
+   "allowed_deps": []
+  },
+  {
+   "id": "tim_basic",
+   "kind": "bsp_module",
+   "layer": "bsp",
+   "header": "firmware/App/bsp/bsp_tim_basic.h",
+   "responsibility": "TIM5 1 Hz timebase: polled update flag + cadence selftest",
+   "includes": [
+    "stm32f4xx_hal.h",
+    "main.h"
+   ],
+   "allowed_deps": []
+  },
+  {
+   "id": "tim_ic",
+   "kind": "bsp_module",
+   "layer": "bsp",
+   "header": "firmware/App/bsp/bsp_tim_ic.h",
+   "responsibility": "TIM2_CH2 input capture: frequency measurement + report",
+   "includes": [
+    "stm32f4xx_hal.h",
+    "main.h"
+   ],
+   "allowed_deps": []
+  },
+  {
+   "id": "tim_encoder",
+   "kind": "bsp_module",
+   "layer": "bsp",
+   "header": "firmware/App/bsp/bsp_tim_encoder.h",
+   "responsibility": "TIM3 quadrature encoder: x4 count, rpm + idle report",
+   "includes": [
+    "stm32f4xx_hal.h",
+    "main.h"
+   ],
+   "allowed_deps": []
+  },
+  {
+   "id": "tim_adv",
+   "kind": "bsp_module",
+   "layer": "bsp",
+   "header": "firmware/App/bsp/bsp_tim_adv.h",
+   "responsibility": "TIM8 complementary PWM: deadtime DTG encode/decode selftest",
+   "includes": [
+    "stm32f4xx_hal.h",
+    "main.h"
+   ],
+   "allowed_deps": []
+  },
+  {
+   "id": "can_loopback",
+   "kind": "bsp_module",
+   "layer": "bsp",
+   "header": "firmware/App/bsp/bsp_can_loopback.h",
+   "responsibility": "CAN1 500k loopback: filter/TX/RX frame + report",
+   "includes": [
+    "stm32f4xx_hal.h",
+    "main.h"
+   ],
+   "allowed_deps": []
+  },
+  {
+   "id": "crc_rng",
+   "kind": "bsp_module",
+   "layer": "bsp",
+   "header": "firmware/App/bsp/bsp_crc_rng.h",
+   "responsibility": "CRC32 hardware unit (MPEG-2 vectors) + RNG reads",
+   "includes": [
+    "stm32f4xx_hal.h",
+    "main.h"
+   ],
+   "allowed_deps": []
+  },
+  {
+   "id": "rtc",
+   "kind": "bsp_module",
+   "layer": "bsp",
+   "header": "firmware/App/bsp/bsp_rtc.h",
+   "responsibility": "RTC calendar + alarm + backup registers (time set/get, BKPxR)",
+   "includes": [
+    "stm32f4xx_hal.h",
+    "main.h"
+   ],
+   "allowed_deps": []
+  },
+  {
+   "id": "wdg",
+   "kind": "bsp_module",
+   "layer": "bsp",
+   "header": "firmware/App/bsp/bsp_wdg.h",
+   "responsibility": "IWDG/WWDG: config verify, refresh discipline, reset flags",
+   "includes": [
+    "stm32f4xx_hal.h",
+    "main.h"
+   ],
+   "allowed_deps": []
+  },
+  {
+   "id": "pwr",
+   "kind": "bsp_module",
+   "layer": "bsp",
+   "header": "firmware/App/bsp/bsp_pwr.h",
+   "responsibility": "Power modes: Sleep/Stop/Standby entry + EXTI0 wake count",
+   "includes": [
+    "stm32f4xx_hal.h",
+    "main.h"
+   ],
+   "allowed_deps": []
+  },
+  {
+   "id": "flash_iap",
+   "kind": "bsp_module",
+   "layer": "bsp",
+   "header": "firmware/App/bsp/bsp_flash_iap.h",
+   "responsibility": "Flash IAP last-sector param page: erase/program/verify",
+   "includes": [
+    "stm32f4xx_hal.h",
+    "main.h"
+   ],
+   "allowed_deps": []
+  },
+  {
+   "id": "i2c_eeprom",
+   "kind": "bsp_module",
+   "layer": "bsp",
+   "header": "firmware/App/bsp/bsp_i2c_eeprom.h",
+   "responsibility": "Hardware I2C1 + 24C02: byte/page write-read + tWR poll",
+   "includes": [
+    "stm32f4xx_hal.h",
+    "main.h"
+   ],
+   "allowed_deps": []
+  },
+  {
+   "id": "spi_flash",
+   "kind": "bsp_module",
+   "layer": "bsp",
+   "header": "firmware/App/bsp/bsp_spi_flash.h",
+   "responsibility": "SPI1 + W25Q128: JEDEC id, page program, DPD wake",
+   "includes": [
+    "stm32f4xx_hal.h",
+    "main.h"
+   ],
+   "allowed_deps": []
+  },
+  {
+   "id": "sdio_tf",
+   "kind": "bsp_module",
+   "layer": "bsp",
+   "header": "firmware/App/bsp/bsp_sdio_tf.h",
+   "responsibility": "SDIO 4-bit TF identification: runtime self-config + CID/CSD",
+   "includes": [
+    "stm32f4xx_hal.h",
+    "main.h"
+   ],
+   "allowed_deps": []
+  },
+  {
+   "id": "adc",
+   "kind": "bsp_module",
+   "layer": "bsp",
+   "header": "firmware/App/bsp/bsp_adc.h",
+   "responsibility": "ADC1 4-rank scan: raw/mV reads, Vrefint, selftest",
+   "includes": [
+    "stm32f4xx_hal.h",
+    "main.h"
+   ],
+   "allowed_deps": []
+  },
+  {
+   "id": "dac",
+   "kind": "bsp_module",
+   "layer": "bsp",
+   "header": "firmware/App/bsp/bsp_dac.h",
+   "responsibility": "DAC OUT1: mV setpoint, software trigger, roundtrip selftest",
+   "includes": [
+    "stm32f4xx_hal.h",
+    "main.h"
+   ],
+   "allowed_deps": []
+  },
+  {
+   "id": "dma",
+   "kind": "bsp_module",
+   "layer": "bsp",
+   "header": "firmware/App/bsp/bsp_dma.h",
+   "responsibility": "USART1_TX via DMA2_Stream7: completion-chain selftest",
+   "includes": [
+    "stm32f4xx_hal.h",
+    "main.h"
+   ],
+   "allowed_deps": []
+  },
+  {
+   "id": "exti",
+   "kind": "bsp_module",
+   "layer": "bsp",
+   "header": "firmware/App/bsp/bsp_exti.h",
+   "responsibility": "EXTI keys: route config, KEY2 press counter + callback router; single EXTI callback routes KEY1 wakes to pwr",
+   "includes": [
+    "stm32f4xx_hal.h",
+    "main.h",
+    "bsp_pwr.h"
+   ],
+   "allowed_deps": [
+    "pwr"
+   ]
+  },
+  {
+   "id": "oled",
+   "kind": "bsp_module",
+   "layer": "bsp",
+   "header": "firmware/App/bsp/bsp_oled.h",
+   "responsibility": "SH1107 OLED on soft-I2C: pages, text, blind-write semantics",
+   "includes": [
+    "stm32f4xx_hal.h",
+    "main.h",
+    "i2c_soft_bus.h",
+    "font5x7.h"
+   ],
+   "allowed_deps": [
+    "asset_i2c_soft_bus",
+    "asset_font5x7"
+   ]
+  },
+  {
+   "id": "domain_blink",
+   "kind": "domain_service",
+   "layer": "domain",
+   "header": "firmware/App/domain/blink_state.h",
+   "responsibility": "Pure blink-state domain: period tick decision (no I/O)",
+   "includes": [
+    "stm32f4xx_hal.h",
+    "hal_port.h",
+    "ports.h",
+    "app_config.h"
+   ],
+   "allowed_deps": []
+  },
+  {
+   "id": "platform_boot_diag",
+   "kind": "platform_adapter",
+   "layer": "platform",
+   "header": "firmware/App/platform/boot_diag.h",
+   "responsibility": "Boot liveness: pre-clock LED triage, clock check, error count",
+   "includes": [
+    "stm32f4xx_hal.h",
+    "hal_port.h",
+    "ports.h",
+    "app_config.h",
+    "log_uart.h",
+    "rtt_log.h"
+   ],
+   "allowed_deps": [
+    "platform_log_uart",
+    "platform_rtt_log"
+   ]
+  },
+  {
+   "id": "platform_fault",
+   "kind": "platform_adapter",
+   "layer": "platform",
+   "header": "firmware/App/platform/fault_capture.h",
+   "responsibility": "Fault capture: crash state persist + boot replay",
+   "includes": [
+    "stm32f4xx_hal.h",
+    "hal_port.h",
+    "ports.h",
+    "app_config.h",
+    "rtt_log.h"
+   ],
+   "allowed_deps": [
+    "platform_rtt_log"
+   ]
+  },
+  {
+   "id": "platform_log_uart",
+   "kind": "platform_adapter",
+   "layer": "platform",
+   "header": "firmware/App/platform/log_uart.h",
+   "responsibility": "Early UART log lines (pre-console diagnostics)",
+   "includes": [
+    "stm32f4xx_hal.h",
+    "hal_port.h",
+    "ports.h",
+    "app_config.h"
+   ],
+   "allowed_deps": []
+  },
+  {
+   "id": "platform_rtt_log",
+   "kind": "platform_adapter",
+   "layer": "platform",
+   "header": "firmware/App/platform/rtt_log.h",
+   "responsibility": "RTT event log: events, heartbeat, ring recovery",
+   "includes": [
+    "stm32f4xx_hal.h",
+    "hal_port.h",
+    "ports.h",
+    "app_config.h",
+    "rtt_log_events.h",
+    "SEGGER_RTT.h",
+    "SEGGER_RTT_Conf.h"
+   ],
+   "allowed_deps": []
+  },
+  {
+   "id": "adapters",
+   "kind": "platform_adapter",
+   "layer": "adapters",
+   "header": "firmware/App/adapters/adapters.h",
+   "responsibility": "Port constructors: bind time/digout interfaces to HAL",
+   "includes": [
+    "stm32f4xx_hal.h",
+    "hal_port.h",
+    "ports.h",
+    "app_config.h"
+   ],
+   "allowed_deps": [
+    "ports",
+    "platform"
+   ]
+  },
+  {
+   "id": "shell",
+   "kind": "shell",
+   "layer": "shell",
+   "header": "firmware/App/shell/test_menu.h",
+   "responsibility": "UART menu: registry-driven selftest runner, the ONLY place that knows multiple bsp modules",
+   "includes": [
+    "hal_port.h",
+    "ports.h",
+    "adapters.h",
+    "app_config.h",
+    "rtt_log.h",
+    "bsp_uart.h",
+    "bsp_gpio.h",
+    "bsp_tim_pwm.h",
+    "bsp_tim_basic.h",
+    "bsp_tim_ic.h",
+    "bsp_tim_encoder.h",
+    "bsp_tim_adv.h",
+    "bsp_can_loopback.h",
+    "bsp_crc_rng.h",
+    "bsp_rtc.h",
+    "bsp_wdg.h",
+    "bsp_pwr.h",
+    "bsp_flash_iap.h",
+    "bsp_i2c_eeprom.h",
+    "bsp_spi_flash.h",
+    "bsp_sdio_tf.h",
+    "bsp_adc.h",
+    "bsp_dac.h",
+    "bsp_dma.h",
+    "bsp_exti.h",
+    "bsp_oled.h"
+   ],
+   "allowed_deps": [
+    "uart",
+    "gpio",
+    "tim_pwm",
+    "tim_basic",
+    "tim_ic",
+    "tim_encoder",
+    "tim_adv",
+    "can_loopback",
+    "crc_rng",
+    "rtc",
+    "wdg",
+    "pwr",
+    "flash_iap",
+    "i2c_eeprom",
+    "spi_flash",
+    "sdio_tf",
+    "adc",
+    "dac",
+    "dma",
+    "exti",
+    "oled"
+   ]
+  },
+  {
+   "id": "app_root",
+   "kind": "shell",
+   "layer": "app",
+   "header": "firmware/App/app/app_main.h",
+   "responsibility": "composition root: boot triage, RTT init, generator-limit corrections, menu handoff",
+   "includes": [
+    "rtt_log.h",
+    "log_uart.h",
+    "boot_diag.h",
+    "test_menu.h",
+    "iwdg.h",
+    "wwdg.h",
+    "rtc.h"
+   ],
+   "allowed_deps": [
+    "platform_boot_diag",
+    "platform_fault",
+    "platform_log_uart",
+    "platform_rtt_log",
+    "shell"
+   ]
+  },
+  {
+   "id": "asset_font5x7",
+   "kind": "asset",
+   "layer": "bsp",
+   "header": "firmware/App/bsp/font5x7.h",
+   "responsibility": "OLED font data table (data asset of bsp_oled)",
+   "includes": [],
+   "allowed_deps": [],
+   "ignore_exports": [
+    "FONT5x7"
+   ]
+  },
+  {
+   "id": "asset_i2c_soft_bus",
+   "kind": "asset",
+   "layer": "bsp",
+   "header": "firmware/App/bsp/i2c_soft_bus.h",
+   "responsibility": "soft-I2C bit-bang engine (EP11 teaching subject, A3-exempt)",
+   "includes": [
+    "stm32f4xx.h",
+    "hal_port.h"
+   ],
+   "allowed_deps": [],
+   "ignore_exports": [
+    "i2c_soft_bus_init",
+    "i2c_soft_bus_write",
+    "i2c_soft_bus_read",
+    "i2c_soft_bus_probe",
+    "i2c_soft_bus_recover",
+    "i2c_soft_bus_is_busy"
+   ],
+   "a3_exempt": true
+  },
+  {
+   "id": "cfg_app",
+   "kind": "asset",
+   "layer": "config",
+   "header": "firmware/App/config/app_config.h",
+   "responsibility": "compile-time app constants (heartbeat pin/periods)",
+   "includes": [],
+   "allowed_deps": []
+  },
+  {
+   "id": "cfg_events",
+   "kind": "asset",
+   "layer": "config",
+   "header": "firmware/App/config/rtt_log_events.h",
+   "responsibility": "GENERATED event id header (rtt_events.json is the truth)",
+   "includes": [],
+   "allowed_deps": []
+  },
+  {
+   "id": "platform_hal_port",
+   "kind": "asset",
+   "layer": "platform",
+   "header": "firmware/App/platform/hal_port.h",
+   "responsibility": "family seam: the ONLY header bsp/.c files include for HAL",
+   "includes": [
+    "hal_port.h",
+    "ports.h"
+   ],
+   "allowed_deps": []
+  },
+  {
+   "id": "ports",
+   "kind": "asset",
+   "layer": "domain",
+   "header": "firmware/App/ports/ports.h",
+   "responsibility": "domain interfaces (time_port_t/digout_port_t)",
+   "includes": [],
+   "allowed_deps": []
+  }
+ ],
+ "contracts": {
+  "uart": [
+   {
+    "name": "bsp_uart_init",
+    "signature": "int bsp_uart_init(void);",
+    "semantics": "idempotent config/verify, 0=PASS"
+   },
+   {
+    "name": "bsp_uart_puts",
+    "signature": "void bsp_uart_puts(const char *s);",
+    "semantics": "(describe in blueprint if non-obvious)"
+   },
+   {
+    "name": "bsp_uart_selftest",
+    "signature": "int bsp_uart_selftest(void);",
+    "semantics": "returns 0=PASS or the 1-based failing step"
+   },
+   {
+    "name": "bsp_uart_getc_nonblock",
+    "signature": "int bsp_uart_getc_nonblock(void);",
+    "semantics": "HAL_TIMEOUT when RXNE clear; ORE purged (knowledge #18)"
+   }
+  ],
+  "gpio": [
+   {
+    "name": "bsp_gpio_init",
+    "signature": "int bsp_gpio_init(void);",
+    "semantics": "idempotent config/verify, 0=PASS"
+   },
+   {
+    "name": "bsp_gpio_led_green",
+    "signature": "void bsp_gpio_led_green(uint32_t on);",
+    "semantics": "(describe in blueprint if non-obvious)"
+   },
+   {
+    "name": "bsp_gpio_led_blue",
+    "signature": "void bsp_gpio_led_blue(uint32_t on);",
+    "semantics": "(describe in blueprint if non-obvious)"
+   },
+   {
+    "name": "bsp_gpio_lcd_backlight",
+    "signature": "void bsp_gpio_lcd_backlight(uint32_t on);",
+    "semantics": "(describe in blueprint if non-obvious)"
+   },
+   {
+    "name": "bsp_gpio_key1_pressed",
+    "signature": "uint32_t bsp_gpio_key1_pressed(void);",
+    "semantics": "(describe in blueprint if non-obvious)"
+   },
+   {
+    "name": "bsp_gpio_key2_pressed",
+    "signature": "uint32_t bsp_gpio_key2_pressed(void);",
+    "semantics": "(describe in blueprint if non-obvious)"
+   },
+   {
+    "name": "bsp_gpio_selftest",
+    "signature": "int bsp_gpio_selftest(void);",
+    "semantics": "returns 0=PASS or the 1-based failing step"
+   }
+  ],
+  "tim_pwm": [
+   {
+    "name": "bsp_tim_pwm_init",
+    "signature": "int bsp_tim_pwm_init(void);",
+    "semantics": "idempotent config/verify, 0=PASS"
+   },
+   {
+    "name": "bsp_tim_pwm_set_duty",
+    "signature": "int bsp_tim_pwm_set_duty(uint32_t ch, uint32_t per_mille);",
+    "semantics": "(describe in blueprint if non-obvious)"
+   },
+   {
+    "name": "bsp_tim_pwm_selftest",
+    "signature": "int bsp_tim_pwm_selftest(void);",
+    "semantics": "returns 0=PASS or the 1-based failing step"
+   }
+  ],
+  "tim_basic": [
+   {
+    "name": "bsp_tim_basic_init",
+    "signature": "int bsp_tim_basic_init(void);",
+    "semantics": "idempotent config/verify, 0=PASS"
+   },
+   {
+    "name": "bsp_tim_basic_uptime_seconds",
+    "signature": "uint32_t bsp_tim_basic_uptime_seconds(void);",
+    "semantics": "(describe in blueprint if non-obvious)"
+   },
+   {
+    "name": "bsp_tim_basic_selftest",
+    "signature": "int bsp_tim_basic_selftest(void);",
+    "semantics": "returns 0=PASS or the 1-based failing step"
+   },
+   {
+    "name": "bsp_tim_basic_last_report",
+    "signature": "const char *bsp_tim_basic_last_report(void);",
+    "semantics": "verdict-line suffix from the last run (data, shell prints it)"
+   }
+  ],
+  "tim_ic": [
+   {
+    "name": "bsp_tim_ic_init",
+    "signature": "int bsp_tim_ic_init(void);",
+    "semantics": "idempotent config/verify, 0=PASS"
+   },
+   {
+    "name": "bsp_tim_ic_measure_freq",
+    "signature": "uint32_t bsp_tim_ic_measure_freq(void);",
+    "semantics": "(describe in blueprint if non-obvious)"
+   },
+   {
+    "name": "bsp_tim_ic_last_report",
+    "signature": "const char *bsp_tim_ic_last_report(void);",
+    "semantics": "verdict-line suffix from the last run (data, shell prints it)"
+   },
+   {
+    "name": "bsp_tim_ic_selftest",
+    "signature": "int bsp_tim_ic_selftest(void);",
+    "semantics": "returns 0=PASS or the 1-based failing step"
+   }
+  ],
+  "tim_encoder": [
+   {
+    "name": "bsp_tim_encoder_init",
+    "signature": "int bsp_tim_encoder_init(void);",
+    "semantics": "idempotent config/verify, 0=PASS"
+   },
+   {
+    "name": "bsp_tim_encoder_read_count",
+    "signature": "uint32_t bsp_tim_encoder_read_count(void);",
+    "semantics": "(describe in blueprint if non-obvious)"
+   },
+   {
+    "name": "bsp_tim_encoder_set_ppr",
+    "signature": "int bsp_tim_encoder_set_ppr(uint32_t ppr);",
+    "semantics": "(describe in blueprint if non-obvious)"
+   },
+   {
+    "name": "bsp_tim_encoder_speed_rpm",
+    "signature": "int32_t bsp_tim_encoder_speed_rpm(uint32_t win_ms);",
+    "semantics": "(describe in blueprint if non-obvious)"
+   },
+   {
+    "name": "bsp_tim_encoder_last_report",
+    "signature": "const char *bsp_tim_encoder_last_report(void);",
+    "semantics": "verdict-line suffix from the last run (data, shell prints it)"
+   },
+   {
+    "name": "bsp_tim_encoder_selftest",
+    "signature": "int bsp_tim_encoder_selftest(void);",
+    "semantics": "returns 0=PASS or the 1-based failing step"
+   }
+  ],
+  "tim_adv": [
+   {
+    "name": "bsp_tim_adv_init",
+    "signature": "int bsp_tim_adv_init(void);",
+    "semantics": "idempotent config/verify, 0=PASS"
+   },
+   {
+    "name": "bsp_tim_adv_set_deadtime_ns",
+    "signature": "int bsp_tim_adv_set_deadtime_ns(uint32_t ns);",
+    "semantics": "(describe in blueprint if non-obvious)"
+   },
+   {
+    "name": "bsp_tim_adv_get_deadtime_ns",
+    "signature": "uint32_t bsp_tim_adv_get_deadtime_ns(void);",
+    "semantics": "(describe in blueprint if non-obvious)"
+   },
+   {
+    "name": "bsp_tim_adv_selftest",
+    "signature": "int bsp_tim_adv_selftest(void);",
+    "semantics": "returns 0=PASS or the 1-based failing step"
+   }
+  ],
+  "can_loopback": [
+   {
+    "name": "bsp_can_loopback_init",
+    "signature": "int bsp_can_loopback_init(void);",
+    "semantics": "idempotent config/verify, 0=PASS"
+   },
+   {
+    "name": "bsp_can_loopback_send",
+    "signature": "int bsp_can_loopback_send(uint32_t std_id, const uint8_t *data, uint32_t dlc);",
+    "semantics": "(describe in blueprint if non-obvious)"
+   },
+   {
+    "name": "bsp_can_loopback_tx_done",
+    "signature": "int bsp_can_loopback_tx_done(uint32_t timeout_ms);",
+    "semantics": "(describe in blueprint if non-obvious)"
+   },
+   {
+    "name": "bsp_can_loopback_recv",
+    "signature": "int bsp_can_loopback_recv(uint32_t *std_id, uint8_t *data, uint32_t *dlc, uint32_t timeout_ms);",
+    "semantics": "(describe in blueprint if non-obvious)"
+   },
+   {
+    "name": "bsp_can_loopback_last_report",
+    "signature": "const char *bsp_can_loopback_last_report(void);",
+    "semantics": "verdict-line suffix from the last run (data, shell prints it)"
+   },
+   {
+    "name": "bsp_can_loopback_selftest",
+    "signature": "int bsp_can_loopback_selftest(void);",
+    "semantics": "returns 0=PASS or the 1-based failing step"
+   }
+  ],
+  "crc_rng": [
+   {
+    "name": "bsp_crc_rng_init",
+    "signature": "int bsp_crc_rng_init(void);",
+    "semantics": "idempotent config/verify, 0=PASS"
+   },
+   {
+    "name": "bsp_crc_rng_crc32",
+    "signature": "uint32_t bsp_crc_rng_crc32(const uint8_t *data, uint32_t len);",
+    "semantics": "(describe in blueprint if non-obvious)"
+   },
+   {
+    "name": "bsp_crc_rng_random",
+    "signature": "int bsp_crc_rng_random(uint32_t timeout_ms, uint32_t *out);",
+    "semantics": "(describe in blueprint if non-obvious)"
+   },
+   {
+    "name": "bsp_crc_rng_selftest",
+    "signature": "int bsp_crc_rng_selftest(void);",
+    "semantics": "returns 0=PASS or the 1-based failing step"
+   }
+  ],
+  "rtc": [
+   {
+    "name": "bsp_rtc_init",
+    "signature": "int bsp_rtc_init(void);",
+    "semantics": "idempotent config/verify, 0=PASS"
+   },
+   {
+    "name": "bsp_rtc_set_time",
+    "signature": "int bsp_rtc_set_time(uint8_t hh, uint8_t mm, uint8_t ss);",
+    "semantics": "(describe in blueprint if non-obvious)"
+   },
+   {
+    "name": "bsp_rtc_get_time",
+    "signature": "int bsp_rtc_get_time(uint8_t *hh, uint8_t *mm, uint8_t *ss);",
+    "semantics": "(describe in blueprint if non-obvious)"
+   },
+   {
+    "name": "bsp_rtc_set_alarm_seconds",
+    "signature": "int bsp_rtc_set_alarm_seconds(uint8_t ss);",
+    "semantics": "(describe in blueprint if non-obvious)"
+   },
+   {
+    "name": "bsp_rtc_alarm_fired",
+    "signature": "int bsp_rtc_alarm_fired(void);",
+    "semantics": "(describe in blueprint if non-obvious)"
+   },
+   {
+    "name": "bsp_rtc_write_bkp",
+    "signature": "int bsp_rtc_write_bkp(uint32_t idx, uint32_t val);",
+    "semantics": "(describe in blueprint if non-obvious)"
+   },
+   {
+    "name": "bsp_rtc_read_bkp",
+    "signature": "uint32_t bsp_rtc_read_bkp(uint32_t idx);",
+    "semantics": "(describe in blueprint if non-obvious)"
+   },
+   {
+    "name": "bsp_rtc_last_report",
+    "signature": "const char *bsp_rtc_last_report(void);",
+    "semantics": "verdict-line suffix from the last run (data, shell prints it)"
+   },
+   {
+    "name": "bsp_rtc_selftest",
+    "signature": "int bsp_rtc_selftest(void);",
+    "semantics": "returns 0=PASS or the 1-based failing step"
+   }
+  ],
+  "wdg": [
+   {
+    "name": "bsp_wdg_init",
+    "signature": "int bsp_wdg_init(void);",
+    "semantics": "idempotent config/verify, 0=PASS"
+   },
+   {
+    "name": "bsp_wdg_iwdg_feed",
+    "signature": "void bsp_wdg_iwdg_feed(void);",
+    "semantics": "(describe in blueprint if non-obvious)"
+   },
+   {
+    "name": "bsp_wdg_refresh",
+    "signature": "void bsp_wdg_refresh(void);",
+    "semantics": "(describe in blueprint if non-obvious)"
+   },
+   {
+    "name": "bsp_wdg_reset_demo",
+    "signature": "void bsp_wdg_reset_demo(void);",
+    "semantics": "(describe in blueprint if non-obvious)"
+   },
+   {
+    "name": "bsp_wdg_reset_flags",
+    "signature": "uint32_t bsp_wdg_reset_flags(void);",
+    "semantics": "(describe in blueprint if non-obvious)"
+   },
+   {
+    "name": "bsp_wdg_last_report",
+    "signature": "const char *bsp_wdg_last_report(void);",
+    "semantics": "verdict-line suffix from the last run (data, shell prints it)"
+   },
+   {
+    "name": "bsp_wdg_selftest",
+    "signature": "int bsp_wdg_selftest(void);",
+    "semantics": "returns 0=PASS or the 1-based failing step"
+   }
+  ],
+  "pwr": [
+   {
+    "name": "bsp_pwr_on_exti0",
+    "signature": "void bsp_pwr_on_exti0(void);",
+    "semantics": "(describe in blueprint if non-obvious)"
+   },
+   {
+    "name": "bsp_pwr_init",
+    "signature": "int bsp_pwr_init(void);",
+    "semantics": "idempotent config/verify, 0=PASS"
+   },
+   {
+    "name": "bsp_pwr_sleep_ms",
+    "signature": "uint32_t bsp_pwr_sleep_ms(uint32_t ms);",
+    "semantics": "(describe in blueprint if non-obvious)"
+   },
+   {
+    "name": "bsp_pwr_enter_stop",
+    "signature": "void bsp_pwr_enter_stop(void);",
+    "semantics": "(describe in blueprint if non-obvious)"
+   },
+   {
+    "name": "bsp_pwr_arm_standby",
+    "signature": "void bsp_pwr_arm_standby(void);",
+    "semantics": "(describe in blueprint if non-obvious)"
+   },
+   {
+    "name": "bsp_pwr_standby_flag",
+    "signature": "int bsp_pwr_standby_flag(void);",
+    "semantics": "(describe in blueprint if non-obvious)"
+   },
+   {
+    "name": "bsp_pwr_exti0_wake_count",
+    "signature": "uint32_t bsp_pwr_exti0_wake_count(void);",
+    "semantics": "(describe in blueprint if non-obvious)"
+   },
+   {
+    "name": "bsp_pwr_last_report",
+    "signature": "const char *bsp_pwr_last_report(void);",
+    "semantics": "verdict-line suffix from the last run (data, shell prints it)"
+   },
+   {
+    "name": "bsp_pwr_selftest",
+    "signature": "int bsp_pwr_selftest(void);",
+    "semantics": "returns 0=PASS or the 1-based failing step"
+   }
+  ],
+  "flash_iap": [
+   {
+    "name": "bsp_flash_iap_init",
+    "signature": "int bsp_flash_iap_init(void);",
+    "semantics": "idempotent config/verify, 0=PASS"
+   },
+   {
+    "name": "bsp_flash_iap_erase_last_sector",
+    "signature": "int bsp_flash_iap_erase_last_sector(void);",
+    "semantics": "(describe in blueprint if non-obvious)"
+   },
+   {
+    "name": "bsp_flash_iap_program_words",
+    "signature": "int bsp_flash_iap_program_words(uint32_t addr, const uint32_t *src, uint32_t n);",
+    "semantics": "(describe in blueprint if non-obvious)"
+   },
+   {
+    "name": "bsp_flash_iap_read_words",
+    "signature": "int bsp_flash_iap_read_words(uint32_t addr, uint32_t *dst, uint32_t n);",
+    "semantics": "(describe in blueprint if non-obvious)"
+   },
+   {
+    "name": "bsp_flash_iap_last_report",
+    "signature": "const char *bsp_flash_iap_last_report(void);",
+    "semantics": "verdict-line suffix from the last run (data, shell prints it)"
+   },
+   {
+    "name": "bsp_flash_iap_selftest",
+    "signature": "int bsp_flash_iap_selftest(void);",
+    "semantics": "returns 0=PASS or the 1-based failing step"
+   }
+  ],
+  "i2c_eeprom": [
+   {
+    "name": "bsp_i2c_eeprom_init",
+    "signature": "int bsp_i2c_eeprom_init(void);",
+    "semantics": "idempotent config/verify, 0=PASS"
+   },
+   {
+    "name": "bsp_i2c_eeprom_write_byte",
+    "signature": "int bsp_i2c_eeprom_write_byte(uint8_t addr, uint8_t data);",
+    "semantics": "(describe in blueprint if non-obvious)"
+   },
+   {
+    "name": "bsp_i2c_eeprom_read_byte",
+    "signature": "int bsp_i2c_eeprom_read_byte(uint8_t addr, uint8_t *data);",
+    "semantics": "(describe in blueprint if non-obvious)"
+   },
+   {
+    "name": "bsp_i2c_eeprom_last_report",
+    "signature": "const char *bsp_i2c_eeprom_last_report(void);",
+    "semantics": "verdict-line suffix from the last run (data, shell prints it)"
+   },
+   {
+    "name": "bsp_i2c_eeprom_selftest",
+    "signature": "int bsp_i2c_eeprom_selftest(void);",
+    "semantics": "returns 0=PASS or the 1-based failing step"
+   }
+  ],
+  "spi_flash": [
+   {
+    "name": "bsp_spi_flash_init",
+    "signature": "int bsp_spi_flash_init(void);",
+    "semantics": "idempotent config/verify, 0=PASS"
+   },
+   {
+    "name": "bsp_spi_flash_xfer8",
+    "signature": "uint8_t bsp_spi_flash_xfer8(uint8_t tx);",
+    "semantics": "(describe in blueprint if non-obvious)"
+   },
+   {
+    "name": "bsp_spi_flash_jedec_id",
+    "signature": "int bsp_spi_flash_jedec_id(uint8_t id[3]);",
+    "semantics": "(describe in blueprint if non-obvious)"
+   },
+   {
+    "name": "bsp_spi_flash_read",
+    "signature": "int bsp_spi_flash_read(uint32_t addr, uint8_t *buf, uint32_t len);",
+    "semantics": "(describe in blueprint if non-obvious)"
+   },
+   {
+    "name": "bsp_spi_flash_page_program",
+    "signature": "int bsp_spi_flash_page_program(uint32_t addr, const uint8_t *buf, uint32_t len);",
+    "semantics": "(describe in blueprint if non-obvious)"
+   },
+   {
+    "name": "bsp_spi_flash_sector_erase4k",
+    "signature": "int bsp_spi_flash_sector_erase4k(uint32_t addr);",
+    "semantics": "(describe in blueprint if non-obvious)"
+   },
+   {
+    "name": "bsp_spi_flash_last_report",
+    "signature": "const char *bsp_spi_flash_last_report(void);",
+    "semantics": "verdict-line suffix from the last run (data, shell prints it)"
+   },
+   {
+    "name": "bsp_spi_flash_selftest",
+    "signature": "int bsp_spi_flash_selftest(void);",
+    "semantics": "returns 0=PASS or the 1-based failing step"
+   }
+  ],
+  "sdio_tf": [
+   {
+    "name": "bsp_sdio_tf_init",
+    "signature": "BSP_SDIO_TF_SDHC int bsp_sdio_tf_init(void);",
+    "semantics": "idempotent config/verify, 0=PASS"
+   },
+   {
+    "name": "bsp_sdio_tf_type",
+    "signature": "bsp_sdio_tf_type_t bsp_sdio_tf_type(void);",
+    "semantics": "(describe in blueprint if non-obvious)"
+   },
+   {
+    "name": "bsp_sdio_tf_manufacturer_id",
+    "signature": "uint8_t bsp_sdio_tf_manufacturer_id(void);",
+    "semantics": "(describe in blueprint if non-obvious)"
+   },
+   {
+    "name": "bsp_sdio_tf_rca",
+    "signature": "uint16_t bsp_sdio_tf_rca(void);",
+    "semantics": "(describe in blueprint if non-obvious)"
+   },
+   {
+    "name": "bsp_sdio_tf_c_size",
+    "signature": "uint32_t bsp_sdio_tf_c_size(void);",
+    "semantics": "(describe in blueprint if non-obvious)"
+   },
+   {
+    "name": "bsp_sdio_tf_capacity_mb",
+    "signature": "uint32_t bsp_sdio_tf_capacity_mb(void);",
+    "semantics": "(describe in blueprint if non-obvious)"
+   },
+   {
+    "name": "bsp_sdio_tf_last_report",
+    "signature": "const char *bsp_sdio_tf_last_report(void);",
+    "semantics": "verdict-line suffix from the last run (data, shell prints it)"
+   },
+   {
+    "name": "bsp_sdio_tf_selftest",
+    "signature": "int bsp_sdio_tf_selftest(void);",
+    "semantics": "returns 0=PASS or the 1-based failing step"
+   }
+  ],
+  "adc": [
+   {
+    "name": "bsp_adc_init",
+    "signature": "int bsp_adc_init(void);",
+    "semantics": "idempotent config/verify, 0=PASS"
+   },
+   {
+    "name": "bsp_adc_read_raw",
+    "signature": "uint32_t bsp_adc_read_raw(uint32_t ch);",
+    "semantics": "(describe in blueprint if non-obvious)"
+   },
+   {
+    "name": "bsp_adc_read_mv",
+    "signature": "uint32_t bsp_adc_read_mv(uint32_t ch);",
+    "semantics": "(describe in blueprint if non-obvious)"
+   },
+   {
+    "name": "bsp_adc_last_report",
+    "signature": "const char *bsp_adc_last_report(void);",
+    "semantics": "verdict-line suffix from the last run (data, shell prints it)"
+   },
+   {
+    "name": "bsp_adc_selftest",
+    "signature": "int bsp_adc_selftest(void);",
+    "semantics": "returns 0=PASS or the 1-based failing step"
+   }
+  ],
+  "dac": [
+   {
+    "name": "bsp_dac_init",
+    "signature": "int bsp_dac_init(void);",
+    "semantics": "idempotent config/verify, 0=PASS"
+   },
+   {
+    "name": "bsp_dac_set_mv",
+    "signature": "uint32_t bsp_dac_set_mv(uint32_t mv);",
+    "semantics": "(describe in blueprint if non-obvious)"
+   },
+   {
+    "name": "bsp_dac_selftest",
+    "signature": "int bsp_dac_selftest(void);",
+    "semantics": "returns 0=PASS or the 1-based failing step"
+   }
+  ],
+  "dma": [
+   {
+    "name": "bsp_dma_init",
+    "signature": "int bsp_dma_init(void);",
+    "semantics": "idempotent config/verify, 0=PASS"
+   },
+   {
+    "name": "bsp_dma_uart_tx",
+    "signature": "int bsp_dma_uart_tx(const char *s);",
+    "semantics": "(describe in blueprint if non-obvious)"
+   },
+   {
+    "name": "bsp_dma_selftest",
+    "signature": "int bsp_dma_selftest(void);",
+    "semantics": "returns 0=PASS or the 1-based failing step"
+   }
+  ],
+  "exti": [
+   {
+    "name": "bsp_exti_init",
+    "signature": "int bsp_exti_init(void);",
+    "semantics": "idempotent config/verify, 0=PASS"
+   },
+   {
+    "name": "bsp_exti_key2_count",
+    "signature": "uint32_t bsp_exti_key2_count(void);",
+    "semantics": "(describe in blueprint if non-obvious)"
+   },
+   {
+    "name": "bsp_exti_last_report",
+    "signature": "const char *bsp_exti_last_report(void);",
+    "semantics": "verdict-line suffix from the last run (data, shell prints it)"
+   },
+   {
+    "name": "bsp_exti_selftest",
+    "signature": "int bsp_exti_selftest(void);",
+    "semantics": "returns 0=PASS or the 1-based failing step"
+   }
+  ],
+  "oled": [
+   {
+    "name": "bsp_oled_init",
+    "signature": "int bsp_oled_init(void);",
+    "semantics": "idempotent config/verify, 0=PASS"
+   },
+   {
+    "name": "bsp_oled_clear",
+    "signature": "void bsp_oled_clear(void);",
+    "semantics": "(describe in blueprint if non-obvious)"
+   },
+   {
+    "name": "bsp_oled_puts",
+    "signature": "void bsp_oled_puts(uint8_t line, const char *str);",
+    "semantics": "(describe in blueprint if non-obvious)"
+   },
+   {
+    "name": "bsp_oled_last_report",
+    "signature": "const char *bsp_oled_last_report(void);",
+    "semantics": "verdict-line suffix from the last run (data, shell prints it)"
+   },
+   {
+    "name": "bsp_oled_selftest",
+    "signature": "int bsp_oled_selftest(void);",
+    "semantics": "returns 0=PASS or the 1-based failing step"
+   }
+  ],
+  "domain_blink": [
+   {
+    "name": "blink_init",
+    "signature": "void blink_init(blink_state_t *s, uint32_t period_ms);",
+    "semantics": "idempotent config/verify, 0=PASS"
+   },
+   {
+    "name": "blink_tick",
+    "signature": "bool blink_tick(blink_state_t *s, uint32_t dt_ms);",
+    "semantics": "(describe in blueprint if non-obvious)"
+   }
+  ],
+  "platform_boot_diag": [
+   {
+    "name": "boot_diag_pre_clock",
+    "signature": "void boot_diag_pre_clock(uint32_t gpio_port_base, uint32_t pin_mask);",
+    "semantics": "(describe in blueprint if non-obvious)"
+   },
+   {
+    "name": "boot_diag_clock_ok",
+    "signature": "void boot_diag_clock_ok(uint32_t stage, HAL_GPIO_TYPEDEF *gpio_port, uint32_t pin_mask);",
+    "semantics": "(describe in blueprint if non-obvious)"
+   },
+   {
+    "name": "clock_init_with_fallback",
+    "signature": "uint32_t clock_init_with_fallback(void);",
+    "semantics": "(describe in blueprint if non-obvious)"
+   },
+   {
+    "name": "app_error_handler",
+    "signature": "void app_error_handler(uint16_t where);",
+    "semantics": "(describe in blueprint if non-obvious)"
+   },
+   {
+    "name": "app_error_count",
+    "signature": "uint32_t app_error_count(void);",
+    "semantics": "(describe in blueprint if non-obvious)"
+   }
+  ],
+  "platform_fault": [
+   {
+    "name": "fault_capture_report_at_boot",
+    "signature": "void fault_capture_report_at_boot(void);",
+    "semantics": "(describe in blueprint if non-obvious)"
+   },
+   {
+    "name": "fault_capture_pending",
+    "signature": "int fault_capture_pending(void);",
+    "semantics": "(describe in blueprint if non-obvious)"
+   }
+  ],
+  "platform_log_uart": [
+   {
+    "name": "log_uart_init",
+    "signature": "void log_uart_init(void);",
+    "semantics": "idempotent config/verify, 0=PASS"
+   },
+   {
+    "name": "log_uart_write",
+    "signature": "void log_uart_write(const char *s);",
+    "semantics": "(describe in blueprint if non-obvious)"
+   },
+   {
+    "name": "log_uart_line",
+    "signature": "void log_uart_line(const char *s);",
+    "semantics": "(describe in blueprint if non-obvious)"
+   },
+   {
+    "name": "log_printf",
+    "signature": "void log_printf(const char *fmt, ...);",
+    "semantics": "(describe in blueprint if non-obvious)"
+   }
+  ],
+  "platform_rtt_log": [
+   {
+    "name": "rtt_ev",
+    "signature": "void rtt_ev(uint16_t code, uint16_t a, uint32_t b, uint32_t c);",
+    "semantics": "(describe in blueprint if non-obvious)"
+   },
+   {
+    "name": "rtt_evt",
+    "signature": "void rtt_evt(uint16_t code, uint16_t a, uint32_t b, uint32_t c);",
+    "semantics": "(describe in blueprint if non-obvious)"
+   },
+   {
+    "name": "rtt_heartbeat",
+    "signature": "void rtt_heartbeat(void);",
+    "semantics": "(describe in blueprint if non-obvious)"
+   },
+   {
+    "name": "rtt_mark",
+    "signature": "void rtt_mark(const char *tag);",
+    "semantics": "(describe in blueprint if non-obvious)"
+   },
+   {
+    "name": "rtt_ring_recover_emit",
+    "signature": "void rtt_ring_recover_emit(void);",
+    "semantics": "(describe in blueprint if non-obvious)"
+   }
+  ],
+  "adapters": [
+   {
+    "name": "adapter_time",
+    "signature": "const time_port_t *adapter_time(void);",
+    "semantics": "(describe in blueprint if non-obvious)"
+   },
+   {
+    "name": "adapter_digout",
+    "signature": "const digout_port_t *adapter_digout(HAL_GPIO_TYPEDEF *port, uint16_t pin);",
+    "semantics": "(describe in blueprint if non-obvious)"
+   }
+  ],
+  "shell": [
+   {
+    "name": "test_menu_run",
+    "signature": "void test_menu_run(void);",
+    "semantics": "never returns: RX polling is the main loop"
+   }
+  ],
+  "app_root": [
+   {
+    "name": "app_main",
+    "signature": "void app_main(void);",
+    "semantics": "never returns"
+   }
+  ]
+ },
+ "_meta": {
+  "note": "descriptive blueprint of the 0008 ground truth (task 0034 A1): module split + full interface contracts, signatures extracted from real headers",
+  "generated": "2026-12-10"
+ }
+}
